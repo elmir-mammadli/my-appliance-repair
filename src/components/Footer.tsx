@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { cities } from '@/lib/cities';
 import { BUSINESS, PROFILES, SERVICE_AREAS } from '@/lib/business';
+import { CARE_PLAN, CARE_PLAN_PATH, CARE_PLAN_PUBLISHED } from '@/lib/care-plan';
 
 const quickLinks = [
   { label: 'Home', href: '/' },
@@ -21,6 +22,8 @@ const serviceLinks = [
   { label: 'Dishwasher Repair', href: '/services/dishwasher-repair' },
   { label: 'Oven & Range Repair', href: '/services/oven-range-repair' },
   { label: 'Evening Emergency Line', href: '/#emergency' },
+  // Appears once the plan is launched.
+  ...(CARE_PLAN_PUBLISHED ? [{ label: CARE_PLAN.name, href: CARE_PLAN_PATH }] : []),
 ];
 
 function ArrowLink({

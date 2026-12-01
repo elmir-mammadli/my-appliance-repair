@@ -5,6 +5,7 @@ import { getAllCitySlugs } from '@/lib/cities';
 import { getAllServiceSlugs } from '@/lib/services';
 import { BERGEN_TOWNS } from '@/lib/bergen';
 import { NJ_PATH } from '@/lib/branches';
+import { CARE_PLAN_PATH, CARE_PLAN_PUBLISHED, CARE_PLAN_UPDATED } from '@/lib/care-plan';
 
 const BASE_URL = BUSINESS.url;
 
@@ -76,6 +77,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.95,
     },
+    // Listed only once the plan is launched; until then the page is noindex.
+    ...(CARE_PLAN_PUBLISHED
+      ? [
+          {
+            url: `${BASE_URL}${CARE_PLAN_PATH}`,
+            lastModified: CARE_PLAN_UPDATED,
+            changeFrequency: 'monthly' as const,
+            priority: 0.8,
+          },
+        ]
+      : []),
     ...cityEntries,
     ...serviceEntries,
     { url: `${BASE_URL}${NJ_PATH}`, lastModified: CONTENT_UPDATED.nj },
