@@ -145,7 +145,7 @@ export default function ServicesIndexPage() {
               the truck, and request a repair. We serve New Haven, Hamden, Waterbury, Hartford,
               and other <Link href="/#coverage" className="font-semibold text-blue-700 underline">
                 Connecticut communities
-              </Link>. Contact us to confirm coverage at your address and check same-day availability.
+              </Link>. Contact us to confirm we serve your address and check same-day availability.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-8">

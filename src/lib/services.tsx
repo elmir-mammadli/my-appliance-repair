@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { SERVICE_ICONS } from '@/lib/service-icons';
 import { APPLIANCE_REPAIR_COST_ANSWER, GAS_ODOR_GUIDANCE, SAME_DAY_SERVICE_ANSWER } from '@/lib/business';
 
 // Must match an option in BookingModal.tsx`appliances` array.
@@ -31,61 +32,6 @@ export interface Service {
   icon: ReactElement;
 }
 
-const washerIcon = (
-  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-    <circle cx="12" cy="12" r="4" strokeWidth={1.5} />
-    <rect x="3" y="3" width="18" height="18" rx="2" strokeWidth={1.5} />
-    <circle cx="17" cy="5" r="1" fill="currentColor" strokeWidth={0} />
-    <circle cx="14.5" cy="5" r="1" fill="currentColor" strokeWidth={0} />
-  </svg>
-);
-
-const dryerIcon = (
-  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-    <circle cx="12" cy="12" r="5" strokeWidth={1.5} />
-    <rect x="3" y="3" width="18" height="18" rx="2" strokeWidth={1.5} />
-    <path strokeLinecap="round" strokeWidth={1.5} d="M12 7v1M12 16v1M7 12h1M16 12h1" />
-  </svg>
-);
-
-const refrigeratorIcon = (
-  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-    <rect x="4" y="2" width="16" height="20" rx="2" strokeWidth={1.5} />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 10h16" />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 6v2M8 14v4" />
-  </svg>
-);
-
-const dishwasherIcon = (
-  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-    <rect x="3" y="4" width="18" height="17" rx="2" strokeWidth={1.5} />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 9h18" />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 4v5M15 4v5" />
-  </svg>
-);
-
-const ovenIcon = (
-  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-    <rect x="3" y="5" width="18" height="16" rx="2" strokeWidth={1.5} />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 10h18" />
-    <circle cx="7" cy="7.5" r="1" fill="currentColor" strokeWidth={0} />
-    <circle cx="12" cy="7.5" r="1" fill="currentColor" strokeWidth={0} />
-    <circle cx="17" cy="7.5" r="1" fill="currentColor" strokeWidth={0} />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 16h6" />
-  </svg>
-);
-
-const otherIcon = (
-  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={1.5}
-      d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
-    />
-  </svg>
-);
-
 const pricingFaqs = [
   {
     q: 'How much does this repair cost in Connecticut?',
@@ -115,7 +61,7 @@ export const services: Service[] = [
     heroImage: '/images/services/washer-repair.jpg',
     heroImageAlt: 'Front-load washing machine, same-day washer repair in Connecticut',
     applianceValue: 'Washer',
-    icon: washerIcon,
+    icon: SERVICE_ICONS['washer-repair'],
     symptoms: [
       "Won't go into spin",
       'Stops with water in the drum',
@@ -178,7 +124,7 @@ export const services: Service[] = [
     heroImage: '/images/services/dryer-repair.jpg',
     heroImageAlt: 'Clothes dryer, same-day dryer repair in Connecticut',
     applianceValue: 'Dryer',
-    icon: dryerIcon,
+    icon: SERVICE_ICONS['dryer-repair'],
     symptoms: [
       'No heat, clothes come out damp',
       'Takes forever to dry, runs twice',
@@ -241,7 +187,7 @@ export const services: Service[] = [
     heroImage: '/images/services/refrigerator-repair.jpg',
     heroImageAlt: 'French-door refrigerator, same-day fridge repair in Connecticut',
     applianceValue: 'Refrigerator',
-    icon: refrigeratorIcon,
+    icon: SERVICE_ICONS['refrigerator-repair'],
     symptoms: [
       "Fridge isn't cold, food going bad",
       "Freezer's fine but the fridge isn't cold",
@@ -308,7 +254,7 @@ export const services: Service[] = [
     heroImage: '/images/services/dishwasher-repair.jpg',
     heroImageAlt: 'Built-in dishwasher, same-day dishwasher repair in Connecticut',
     applianceValue: 'Dishwasher',
-    icon: dishwasherIcon,
+    icon: SERVICE_ICONS['dishwasher-repair'],
     symptoms: [
       "Dishes aren't getting clean",
       'Water sitting at the bottom',
@@ -371,7 +317,7 @@ export const services: Service[] = [
     heroImage: '/images/services/oven-range-repair.jpg',
     heroImageAlt: 'Freestanding range with oven and cooktop, same-day oven repair in Connecticut',
     applianceValue: 'Oven / Range',
-    icon: ovenIcon,
+    icon: SERVICE_ICONS['oven-range-repair'],
     symptoms: [
       "Oven runs cold or doesn't preheat",
       "Gas burner clicks and clicks but won't light",
@@ -435,7 +381,7 @@ export const services: Service[] = [
     heroImageAlt:
       'Specialty kitchen appliances, freezer, ice maker, cooktop, and microwave repair in Connecticut',
     applianceValue: 'Other',
-    icon: otherIcon,
+    icon: SERVICE_ICONS['more-appliances'],
     symptoms: [
       "Standalone freezer isn't freezing",
       'Ice maker stopped making ice',

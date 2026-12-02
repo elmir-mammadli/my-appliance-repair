@@ -103,6 +103,7 @@ export const SERVICE_AREAS = [
   'West Hartford',
   'Farmington',
   'Plainville',
+  'Southington',
   'Newington',
   'Hartford County',
 ] as const;
