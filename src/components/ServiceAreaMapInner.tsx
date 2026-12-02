@@ -48,6 +48,7 @@ const MUNICIPALITY_COORDINATES: Record<(typeof SERVICE_AREAS)[number], LatLngTup
   'West Hartford': [41.7665678, -72.7549436],
   Farmington: [41.7297737, -72.8420312],
   Plainville: [41.6739923, -72.8544338],
+  Southington: [41.6071597, -72.8787599],
   Newington: [41.6869933, -72.7308386],
   'Hartford County': [41.8000000, -72.7300000],
 };
