@@ -19,7 +19,8 @@ const serviceLinks = [
   { label: 'Washer Repair', href: '/services/washer-repair' },
   { label: 'Dryer Repair', href: '/services/dryer-repair' },
   { label: 'Dishwasher Repair', href: '/services/dishwasher-repair' },
-  { label: 'Oven & Range Repair', href: '/services/oven-range-repair' },
+  { label: 'Oven & Stove Repair', href: '/services/oven-range-repair' },
+  { label: 'Microwave Repair', href: '/services/microwave-repair' },
   { label: 'Evening Emergency Line', href: '/#emergency' },
 ];
 

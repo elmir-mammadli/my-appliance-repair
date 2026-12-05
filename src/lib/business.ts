@@ -62,6 +62,9 @@ export const GAS_ODOR_GUIDANCE =
 export const REPAIR_PRICING_DESCRIPTION =
   'Repair prices vary by appliance, diagnosis, parts, and labor. Your technician determines the repair price on-site and provides a written quote before work begins.';
 
+// The phone assessment is free; the in-home diagnostic is not. Never shorten this to "free estimates".
+export const FREE_ESTIMATE_ANSWER = `It costs nothing to call and describe the problem, and our technicians can often narrow it down over the phone. An in-home diagnosis is a $${SERVICE_CALL_FEE} service call, waived when you proceed with the repair. You get a written quote after the diagnosis and approve it before any repair work begins.`;
+
 export const APPLIANCE_REPAIR_COST_ANSWER = `${REPAIR_PRICING_DESCRIPTION} The $${SERVICE_CALL_FEE} service call fee covers the diagnostic and is waived when you proceed with the repair.`;
 
 export const SERVICE_AREAS = [

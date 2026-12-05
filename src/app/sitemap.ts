@@ -14,9 +14,9 @@ const BASE_URL = BUSINESS.url;
 const CONTENT_UPDATED = {
   home: '2026-11-18',
   about: '2026-11-11',
-  servicesHub: '2026-11-15',
-  serviceDetails: '2026-11-11',
-  cities: '2026-11-18',
+  servicesHub: '2026-12-05',
+  serviceDetails: '2026-12-05',
+  cities: '2026-12-05',
   nj: '2026-11-15',
 } as const;
 

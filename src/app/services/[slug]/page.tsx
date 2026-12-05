@@ -19,6 +19,18 @@ function jsonLd(data: object): string {
     .replace(/&/g, '\\u0026');
 }
 
+// Titles stay under ~38 characters so the brand suffix fits in 60.
+const TITLE_OVERRIDES: Record<string, string> = {
+  'oven-range-repair': 'Oven, Stove & Range Repair in CT',
+  'more-appliances': 'Freezer, Ice Maker & Cooktop Repair in CT',
+};
+
+const DESCRIPTION_LEADS: Record<string, string> = {
+  'oven-range-repair': 'In-home oven, stove and range repair',
+  'microwave-repair': 'In-home microwave repair',
+  'more-appliances': 'Freezer, ice maker and cooktop repair',
+};
+
 export async function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
@@ -32,10 +44,8 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
   if (!service) return {};
 
-  const title = service.slug === 'more-appliances'
-    ? 'Freezer, Microwave & Cooktop Repair in CT'
-    : `${service.title} in Connecticut`;
-  const description = `${service.slug === 'more-appliances' ? 'Freezer, ice maker, microwave and cooktop repair' : service.title} in CT. $${SERVICE_CALL_FEE} diagnostic, waived with repair. Written quote before work; 90-day parts and labor warranty.`;
+  const title = TITLE_OVERRIDES[service.slug] ?? `${service.title} in Connecticut`;
+  const description = `${DESCRIPTION_LEADS[service.slug] ?? service.title} in CT. $${SERVICE_CALL_FEE} diagnostic, waived with repair. Written quote before work; 90-day parts and labor warranty.`;
   const url = `${BUSINESS.url}/services/${slug}`;
 
   return {
@@ -224,6 +234,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   </>
                 )}
               </h1>
+
+              {/* Answer-first line: AI search features quote a short, direct answer. */}
+              <p className="text-lg text-blue-950 leading-relaxed mb-4 max-w-lg">
+                <strong>{service.quickQuestion}</strong> Call{' '}
+                <a href={BUSINESS.phone.href} className="font-semibold text-blue-700 underline">
+                  {BUSINESS.phone.display}
+                </a>{' '}
+                or book online. An insured technician comes to your home, with same-day visits
+                when the schedule allows. The ${SERVICE_CALL_FEE} diagnostic is waived when you
+                go ahead with the repair.
+              </p>
 
               <p className="text-lg text-slate-500 leading-relaxed mb-10 max-w-lg">
                 {service.intro}

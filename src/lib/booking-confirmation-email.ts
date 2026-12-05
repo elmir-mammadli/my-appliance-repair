@@ -40,7 +40,7 @@ const services = [
   ['Washers', 'washer-repair'],
   ['Dryers', 'dryer-repair'],
   ['Dishwashers', 'dishwasher-repair'],
-  ['Ovens & ranges', 'oven-range-repair'],
+  ['Ovens & stoves', 'oven-range-repair'],
   ['More appliances', 'more-appliances'],
 ] as const;
 

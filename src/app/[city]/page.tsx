@@ -110,9 +110,9 @@ const services = [
     ),
   },
   {
-    name: 'Oven & Range Repair',
+    name: 'Oven, Stove & Range Repair',
     href: '/services/oven-range-repair',
-    desc: 'Gas ignition failures, uneven heating, broken elements, control boards.',
+    desc: 'Stove burners that won\'t light, uneven heating, broken elements, control boards.',
     icon: (
       <path
         strokeLinecap="round"
@@ -123,9 +123,22 @@ const services = [
     ),
   },
   {
-    name: 'Freezer, Microwave & Cooktop Repair',
+    name: 'Microwave Repair',
+    href: '/services/microwave-repair',
+    desc: 'Over-the-range and built-in microwaves that run but won\'t heat, spark, or won\'t start.',
+    icon: (
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.5}
+        d="M4 5h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zm1 3v8h10V8H5zm13 0v1m0 3v1"
+      />
+    ),
+  },
+  {
+    name: 'Freezer, Ice Maker & Cooktop Repair',
     href: '/services/more-appliances',
-    desc: 'Stand-alone freezers, ice makers, built-in microwaves, and cooktops.',
+    desc: 'Stand-alone freezers, ice makers, and gas, electric, or induction cooktops.',
     icon: (
       <path
         strokeLinecap="round"

@@ -45,6 +45,7 @@ export function getServiceSlugForPost(post: Post): string | null {
     default:
       if (/refrigerator|fridge|freezer|ice maker/.test(haystack)) return 'refrigerator-repair';
       if (/dishwasher/.test(haystack)) return 'dishwasher-repair';
+      if (/microwave/.test(haystack)) return 'microwave-repair';
       if (/\boven\b|range|stove|burner/.test(haystack)) return 'oven-range-repair';
       if (/dryer|lint|vent/.test(haystack)) return 'dryer-repair';
       if (/washer|washing machine|laundry/.test(haystack)) return 'washer-repair';

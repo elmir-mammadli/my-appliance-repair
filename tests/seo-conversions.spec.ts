@@ -230,6 +230,7 @@ test('service metadata, FAQs and structured data agree and remain usable on mobi
     'refrigerator-repair',
     'dishwasher-repair',
     'oven-range-repair',
+    'microwave-repair',
     'more-appliances',
   ]) {
     await page.goto(`/services/${slug}`);

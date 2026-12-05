@@ -45,6 +45,14 @@ const ovenIcon = (
   </svg>
 );
 
+const microwaveIcon = (
+  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <rect x="2" y="5" width="20" height="14" rx="2" strokeWidth={1.5} />
+    <rect x="5" y="8" width="10" height="8" rx="1" strokeWidth={1.5} />
+    <path strokeLinecap="round" strokeWidth={1.5} d="M18 8v1M18 12v1M18 16v0.5" />
+  </svg>
+);
+
 const otherIcon = (
   <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
     <path
@@ -62,5 +70,6 @@ export const SERVICE_ICONS = {
   'refrigerator-repair': refrigeratorIcon,
   'dishwasher-repair': dishwasherIcon,
   'oven-range-repair': ovenIcon,
+  'microwave-repair': microwaveIcon,
   'more-appliances': otherIcon,
 } as const;

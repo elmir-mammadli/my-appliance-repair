@@ -1,6 +1,11 @@
 import type { ReactElement } from 'react';
 import { SERVICE_ICONS } from '@/lib/service-icons';
-import { APPLIANCE_REPAIR_COST_ANSWER, GAS_ODOR_GUIDANCE, SAME_DAY_SERVICE_ANSWER } from '@/lib/business';
+import {
+  APPLIANCE_REPAIR_COST_ANSWER,
+  FREE_ESTIMATE_ANSWER,
+  GAS_ODOR_GUIDANCE,
+  SAME_DAY_SERVICE_ANSWER,
+} from '@/lib/business';
 
 // Must match an option in BookingModal.tsx`appliances` array.
 export type ApplianceValue =
@@ -20,6 +25,8 @@ export interface Service {
   shortName: string;
   heroAccent: string;
   subtitle: string;
+  /** Opens the hero answer, phrased the way people ask: "Need someone to fix your…?" */
+  quickQuestion: string;
   description: string;
   intro: string;
   heroImage: string;
@@ -38,6 +45,10 @@ const pricingFaqs = [
     a: APPLIANCE_REPAIR_COST_ANSWER,
   },
   {
+    q: 'Do you offer free estimates?',
+    a: FREE_ESTIMATE_ANSWER,
+  },
+  {
     q: 'Do you offer same-day service?',
     a: SAME_DAY_SERVICE_ANSWER,
   },
@@ -54,6 +65,7 @@ export const services: Service[] = [
     shortName: 'Washer',
     heroAccent: 'Washer',
     subtitle: 'Front-load and top-load, every major brand',
+    quickQuestion: 'Need someone to fix your washing machine?',
     description:
       "If your washer left clothes soaking wet again or it's banging like it wants to leave the room, that's almost always a part we keep on the truck.",
     intro:
@@ -117,6 +129,7 @@ export const services: Service[] = [
     shortName: 'Dryer',
     heroAccent: 'Dryer',
     subtitle: 'Gas and electric, vented and ventless',
+    quickQuestion: 'Need someone to fix your dryer?',
     description:
       "If your dryer is running but the clothes are still damp after an hour, or it's making a thumping noise that was not there last week, that is usually a one-trip fix.",
     intro:
@@ -180,6 +193,7 @@ export const services: Service[] = [
     shortName: 'Refrigerator',
     heroAccent: 'Refrigerator',
     subtitle: 'French-door, side-by-side, top and bottom freezer',
+    quickQuestion: 'Need someone to fix your refrigerator?',
     description:
       'A fridge that is running warm can cost you a couple hundred dollars in groceries by tomorrow morning, so we treat it as a same-day call whenever we can.',
     intro:
@@ -247,6 +261,7 @@ export const services: Service[] = [
     shortName: 'Dishwasher',
     heroAccent: 'Dishwasher',
     subtitle: 'Built-in and portable, every major brand',
+    quickQuestion: 'Need a dishwasher technician?',
     description:
       'Dishes coming out still dirty or water sitting in the bottom at the end of the cycle? Usually a drain pump, a clogged spray arm, or a sensor. Same-day fix when we can.',
     intro:
@@ -299,6 +314,10 @@ export const services: Service[] = [
         a: 'A dishwasher can be used with a properly designed and maintained septic system. Follow the appliance and septic-system instructions for detergent and water use, and ask your septic provider about drainage or capacity concerns. Use only cleaners approved for your dishwasher model; a vinegar cycle is not a general treatment for septic or drain problems.',
       },
       {
+        q: 'How should I maintain my dishwasher, and do you offer maintenance visits?',
+        a: 'Most dishwasher maintenance is quick to do yourself. Clean the filter at the bottom of the tub every month or two, check that the spray arms spin freely and their holes are clear, wipe the door gasket, and run hot water at the kitchen sink before starting a cycle. Use the detergent and rinse aid your manual calls for. If it still drains slowly, leaves residue, or smells after that, book a service visit: a technician checks the pump, sump, inlet valve, and door seal, and you approve a written quote before any repair.',
+      },
+      {
         q: 'What can I check before booking dishwasher repair?',
         a: 'Check the control lock, delayed-start setting, and door latch. Follow the model manual to clean a user-removable filter and make sure dishes do not block the spray arms. If it is leaking onto the floor, stop the cycle and arrange service. Do not remove the base panel, bypass a leak sensor, or reach into the pump.',
       },
@@ -308,12 +327,13 @@ export const services: Service[] = [
     slug: 'oven-range-repair',
     title: 'Oven & Range Repair',
     shortName: 'Oven',
-    heroAccent: 'Oven & Range',
-    subtitle: 'Gas and electric, ranges and wall ovens',
+    heroAccent: 'Oven, Stove & Range',
+    subtitle: 'Gas and electric stoves, ranges, and wall ovens',
+    quickQuestion: 'Need someone to fix your oven or stove?',
     description:
-      "Oven not getting hot, burners that click but won't light, or a self-clean cycle that won't run? Most oven jobs are a one-visit fix.",
+      "Oven not getting hot, stove burners that click but won't light, or a self-clean cycle that won't run? Most oven and stove jobs are a one-visit fix.",
     intro:
-      'We diagnose gas and electric ranges, wall ovens, and cooktops with ignition, heating, temperature-control, and door problems. An oven that will not bake can have a different fault from a surface burner that will not light. Share the model number, fuel type, error code, and whether bake, broil, or the cooktop is affected. We explain the diagnosis and provide an on-site quote before repair work begins.',
+      'We diagnose gas and electric stoves, ranges, wall ovens, and cooktops with ignition, heating, temperature-control, and door problems. An oven that will not bake can have a different fault from a surface burner that will not light. Share the model number, fuel type, error code, and whether bake, broil, or the cooktop is affected. We explain the diagnosis and provide an on-site quote before repair work begins.',
     heroImage: '/images/services/oven-range-repair.jpg',
     heroImageAlt: 'Freestanding range with oven and cooktop, same-day oven repair in Connecticut',
     applianceValue: 'Oven / Range',
@@ -354,6 +374,10 @@ export const services: Service[] = [
         a: GAS_ODOR_GUIDANCE + ' Without a gas odor, an ignition failure still needs a model-specific diagnosis; avoid repeatedly trying to light it.',
       },
       {
+        q: "My stove burner won't light or won't heat. What's wrong?",
+        a: "On a gas stove, a burner that clicks without lighting usually has a wet or misaligned burner cap, a clogged burner port, or a worn igniter or spark module. A burner that keeps clicking after it lights points to moisture or a spark switch fault. On an electric stove, a dead coil or radiant element can be the element, its receptacle, or the burner switch. We test the circuit before replacing parts. " + GAS_ODOR_GUIDANCE,
+      },
+      {
         q: 'My oven heats unevenly. Why?',
         a: 'Sometimes the oven just needs a calibration offset, especially older units that have drifted with age. We test the temperature in three zones with our own probe before deciding anything. If it has drifted by more than 25 degrees, the temperature sensor or the bake element is usually the cause. We can recalibrate on the spot in a lot of cases without replacing parts.',
       },
@@ -368,33 +392,97 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: 'microwave-repair',
+    title: 'Microwave Repair',
+    shortName: 'Microwave',
+    heroAccent: 'Microwave',
+    subtitle: 'Over-the-range, built-in, and drawer microwaves',
+    quickQuestion: 'Need someone to fix your microwave?',
+    description:
+      "Microwave running but not heating, sparking, or the door won't latch? We repair over-the-range, built-in, and drawer microwaves in your home.",
+    intro:
+      'We repair over-the-range, built-in, wall-oven combination, and drawer microwaves in your home. A microwave that runs without heating, trips a breaker, sparks, or will not start usually has a fault in the high-voltage, door-switch, or control system, and those parts are dangerous to test without training. Share the brand, model number, and how the microwave is installed when you book. For a lower-cost countertop microwave, compare the diagnostic and repair costs with replacement before booking.',
+    heroImage: '/images/services/more-appliances.jpg',
+    heroImageAlt: 'Kitchen with built-in appliances, in-home microwave repair in Connecticut',
+    applianceValue: 'Microwave',
+    icon: SERVICE_ICONS['microwave-repair'],
+    symptoms: [
+      "Runs but doesn't heat",
+      'Hums or buzzes loudly while running',
+      'Sparking or arcing inside',
+      "Won't start when the door is closed",
+      'Trips the breaker or blows a fuse',
+      "Turntable isn't turning",
+      "Keypad or display doesn't respond",
+      "Door won't latch or won't open",
+      "Vent fan or cooktop light doesn't work",
+      'Burning smell while running',
+      'Shuts off mid-cycle',
+      'Error code on the display',
+    ],
+    parts: [
+      'Magnetron',
+      'High-voltage diode',
+      'High-voltage capacitor',
+      'Door switches / interlock',
+      'Door latch and hook',
+      'Main control board',
+      'Keypad / membrane switch',
+      'Turntable motor',
+      'Thermal cutoff / fuse',
+      'Waveguide cover',
+      'Vent fan motor (over-the-range)',
+      'Cooktop light assembly',
+    ],
+    brands: ['GE', 'Whirlpool', 'Samsung', 'LG', 'KitchenAid', 'Bosch', 'Frigidaire', 'Sharp'],
+    faqs: [
+      ...pricingFaqs,
+      {
+        q: "My microwave runs but doesn't heat. What's wrong?",
+        a: "When the light, fan, and turntable work but food stays cold, the fault is usually in the high-voltage circuit: the magnetron, high-voltage diode, capacitor, or a door switch that tells the control the door is open. Each part has to be tested with the microwave safely discharged, so we diagnose before replacing anything. Stop using a microwave that hums loudly without heating.",
+      },
+      {
+        q: 'Is it worth repairing a microwave?',
+        a: 'For an over-the-range or built-in microwave, repair often makes sense because replacement means a matching unit plus installation. For a lower-cost countertop model, the diagnostic and repair can approach the price of a new one, so we tell you that before you book. We give a written quote after diagnosis, and you decide before any work starts.',
+      },
+      {
+        q: 'Do you repair over-the-range microwaves in my home?',
+        a: 'Yes. Over-the-range and built-in microwaves are repaired in place when the fault allows; some repairs require taking the unit down from its mounting plate, which we handle. Tell us the model number when you book so we can check parts availability.',
+      },
+      {
+        q: 'What can I check before booking microwave repair?',
+        a: 'Record the model number, check the control lock or child lock, and confirm the outlet and breaker have power. Stop using a microwave that sparks, smells burnt, or has a damaged door or seal. Do not remove its cover: the capacitor can hold a dangerous charge even when the microwave is unplugged.',
+      },
+    ],
+  },
+  {
     slug: 'more-appliances',
     title: 'More Appliances',
     shortName: 'Appliance',
     heroAccent: 'Specialty Appliances',
-    subtitle: 'Freezer, ice maker, cooktop, microwave',
+    subtitle: 'Freezer, ice maker, cooktop',
+    quickQuestion: 'Need someone to fix a freezer, ice maker, or cooktop?',
     description:
       "Freezer not freezing? Ice maker quit? Cooktop won't ignite? If it plugs in or runs on gas, there is a good chance we fix it.",
     intro:
-      'We also handle standalone freezers, ice makers, cooktops, and microwaves in our Connecticut service communities. These appliances use different systems, and serviceability depends on the brand, model, installation, and available parts. Call with the model number to confirm we can service your appliance before requesting a visit. For a lower-cost countertop microwave, compare the diagnostic and repair costs with replacement.',
+      'We also handle standalone freezers, ice makers, and gas, electric, and induction cooktops in our Connecticut service communities. These appliances use different systems, and serviceability depends on the brand, model, installation, and available parts. Call with the model number to confirm we can service your appliance before requesting a visit. Microwave repair has its own page.',
     heroImage: '/images/services/more-appliances.jpg',
     heroImageAlt:
-      'Specialty kitchen appliances, freezer, ice maker, cooktop, and microwave repair in Connecticut',
+      'Kitchen with a gas cooktop and built-in appliances, freezer, ice maker, and cooktop repair in Connecticut',
     applianceValue: 'Other',
     icon: SERVICE_ICONS['more-appliances'],
     symptoms: [
       "Standalone freezer isn't freezing",
       'Ice maker stopped making ice',
       "Cooktop burner won't ignite",
-      "Microwave hums but doesn't heat",
       'Ice maker overflowing or jammed',
       'Freezer making a loud noise',
       'Cooktop display unresponsive',
-      'Microwave sparking inside',
       "Freezer door isn't sealing right",
+      'Freezer running constantly',
       'Ice maker leaking water',
       "Induction burner won't recognize my pan",
-      "Microwave turntable isn't turning",
+      'Glass cooktop cracked or chipped',
     ],
     parts: [
       'Freezer compressor',
@@ -404,13 +492,13 @@ export const services: Service[] = [
       'Cooktop igniter',
       'Cooktop spark module',
       'Burner switch (cooktop)',
-      'Microwave magnetron',
-      'Microwave control board',
-      'Door switch (microwave)',
+      'Freezer door gasket',
+      'Freezer defrost heater',
+      'Induction power board',
       'Glass cooktop surface',
       'Thermostat / thermocouple',
     ],
-    brands: ['Whirlpool', 'Samsung', 'LG', 'GE', 'Frigidaire', 'Bosch', 'Sharp', 'Panasonic'],
+    brands: ['Whirlpool', 'Samsung', 'LG', 'GE', 'Frigidaire', 'Bosch', 'KitchenAid', 'Electrolux'],
     faqs: [
       ...pricingFaqs,
       {
@@ -418,8 +506,8 @@ export const services: Service[] = [
         a: 'Check the operating temperature range in your exact model manual. Some standalone garage-ready freezers are designed for colder conditions than ordinary refrigerators, so there is no single minimum temperature for every unit. A freezer that warms up may have an installation or component problem. Do not add a heater or garage kit unless the manufacturer approves it for that model.',
       },
       {
-        q: 'What should I check before requesting microwave or cooktop service?',
-        a: 'Record the model number and check the control lock and the user troubleshooting section of the manual. Stop using a microwave that sparks or has a damaged door. Do not remove its cover; internal components can retain a dangerous charge even when unplugged. For cooktops, tell us whether the appliance is gas, radiant electric, or induction.',
+        q: 'What should I check before requesting freezer or cooktop service?',
+        a: 'Record the model number and check the control lock and the user troubleshooting section of the manual. For a freezer, confirm it has power and the door closes fully, and note the temperature if you have a thermometer. For cooktops, tell us whether the appliance is gas, radiant electric, or induction, and stop using a glass cooktop that is cracked. ' + GAS_ODOR_GUIDANCE,
       },
     ],
   },

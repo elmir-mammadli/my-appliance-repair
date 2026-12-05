@@ -52,16 +52,22 @@ export const NAV_SERVICES: NavItem[] = [
     description: 'Built-in and portable, every major brand',
   },
   {
-    label: 'Oven & Range Repair',
+    label: 'Oven & Stove Repair',
     href: '/services/oven-range-repair',
     icon: SERVICE_ICONS['oven-range-repair'],
-    description: 'Gas and electric, ranges and wall ovens',
+    description: 'Gas and electric stoves, ranges, and wall ovens',
+  },
+  {
+    label: 'Microwave Repair',
+    href: '/services/microwave-repair',
+    icon: SERVICE_ICONS['microwave-repair'],
+    description: 'Over-the-range, built-in, and drawer microwaves',
   },
   {
     label: 'More Appliances',
     href: '/services/more-appliances',
     icon: SERVICE_ICONS['more-appliances'],
-    description: 'Freezer, ice maker, cooktop, microwave',
+    description: 'Freezer, ice maker, cooktop',
   },
 ];
 
