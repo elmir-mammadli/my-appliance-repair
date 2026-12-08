@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { BUSINESS, SERVICE_AREA_COUNT, SERVICE_CALL_FEE } from '@/lib/business';
 import { Lexend, Source_Sans_3 } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import CookieConsent from '@/components/CookieConsent';
 import ConversionTracking from '@/components/ConversionTracking';
@@ -94,6 +95,14 @@ export default function RootLayout({
         {children}
         <CookieConsent />
         <ConversionTracking />
+        {/* Housecall Pro chat bubble. Loads in idle time so it never competes with the hero. */}
+        <Script
+          id="housecall-pro-chat-bubble"
+          src="https://chat.housecallpro.com/proChat.js"
+          strategy="lazyOnload"
+          data-color="#0057FF"
+          data-organization="df1659f3-6394-40e5-8a29-57e343c26b67"
+        />
       </body>
     </html>
   );

@@ -41,7 +41,8 @@ export default function CookieConsent() {
           aria-label="Cookie consent"
           className="fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white shadow-lg"
         >
-          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center">
+          {/* Right padding keeps the buttons clear of the Housecall Pro chat bubble in the corner. */}
+          <div className="mx-auto flex max-w-7xl flex-col gap-4 py-4 pl-4 pr-28 sm:flex-row sm:items-center sm:pr-32">
             <p className="flex-1 text-sm text-slate-600">
               We use cookies to understand how visitors use our site and improve your experience.
               {' '}
