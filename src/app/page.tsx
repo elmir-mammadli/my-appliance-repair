@@ -8,6 +8,7 @@ import WhyUs from '@/components/WhyUs';
 import Discounts from '@/components/Discounts';
 import EmergencyService from '@/components/EmergencyService';
 import RecentJobs from '@/components/RecentJobs';
+import Reels from '@/components/Reels';
 import Coverage from '@/components/Coverage';
 import Testimonials from '@/components/Testimonials';
 import FAQ from '@/components/FAQ';
@@ -204,6 +205,7 @@ export default function Home() {
       <BrandsGrid />
       <Services />
       <RecentJobs />
+      <Reels />
       <Coverage />
       <RecentRepairs />
       <WhyUs />
