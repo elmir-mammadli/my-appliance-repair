@@ -4,7 +4,7 @@ const jobs = [
   {
     id: 1,
     src: '/images/gallery/1.jpg',
-    alt: 'OEM appliance main control board replacement in Connecticut, new PCB unpacked from anti-static packaging next to old failed board before installation',
+    alt: 'New OEM control board in anti-static packaging beside the failed board it replaces',
     appliance: 'Control Board Replacement',
     caption: 'OEM control board: old vs new PCB swap',
     city: 'Connecticut',
@@ -13,7 +13,7 @@ const jobs = [
   {
     id: 2,
     src: '/images/gallery/2.jpg',
-    alt: 'Built-in dishwasher pulled from kitchen cabinet for repair in Connecticut, control panel open with diagnostic indicator light active',
+    alt: 'Built-in dishwasher pulled out from the cabinet with its control panel open and a diagnostic light on',
     appliance: 'Dishwasher Repair',
     caption: 'Built-in dishwasher: control board diagnostic',
     city: 'Connecticut',
@@ -22,7 +22,7 @@ const jobs = [
   {
     id: 3,
     src: '/images/gallery/3.jpg',
-    alt: 'Viking Professional 48-inch commercial gas range with double oven serviced by Connecticut appliance repair technician, burner and ignition inspection',
+    alt: 'Viking Professional 48-inch gas range with double oven during a burner and ignition service',
     appliance: 'Range Repair',
     caption: 'Viking Professional 48" range, burner service',
     city: 'Connecticut',
@@ -31,7 +31,7 @@ const jobs = [
   {
     id: 4,
     src: '/images/gallery/4.jpg',
-    alt: 'Top-load washing machine with lid open for inspection in Connecticut home laundry room, diagnosing spin cycle and agitator issue',
+    alt: 'Top-load washing machine with the lid open during a spin and agitator diagnosis',
     appliance: 'Washer Repair',
     caption: 'Top-load washer: spin & agitator diagnostic',
     city: 'Connecticut',
@@ -40,7 +40,7 @@ const jobs = [
   {
     id: 5,
     src: '/images/gallery/5.jpg',
-    alt: 'LG ThinQ front-load washing machine internal components exposed during repair in Connecticut basement utility room',
+    alt: 'LG ThinQ front-load washer with its internal components exposed during a repair',
     appliance: 'Washer Repair',
     caption: 'LG ThinQ front-load: internal inspection',
     city: 'Connecticut',
@@ -49,7 +49,7 @@ const jobs = [
   {
     id: 6,
     src: '/images/gallery/6.jpg',
-    alt: 'Stacked front-load washer front panel removed in Connecticut home, door boot seal and drain pump exposed for replacement',
+    alt: 'Stacked front-load washer with the front panel off, showing the door boot seal and drain pump',
     appliance: 'Washer Repair',
     caption: 'Front-load washer: boot seal & pump replacement',
     city: 'Connecticut',

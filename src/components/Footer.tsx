@@ -3,7 +3,7 @@ import { NJ_PATH } from '@/lib/branches';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cities } from '@/lib/cities';
-import { BUSINESS, PROFILES, SERVICE_AREAS } from '@/lib/business';
+import { BUSINESS, PROFILES, SERVICE_AREA_COUNT } from '@/lib/business';
 
 const quickLinks = [
   { label: 'Home', href: '/' },
@@ -13,6 +13,10 @@ const quickLinks = [
   { label: 'Book a Repair', href: '/booking' },
   { label: 'Bergen County, NJ Service', href: NJ_PATH },
 ];
+
+// Home base and the largest towns in each region we cover.
+const FOOTER_AREA_SLUGS = ['hamden', 'new-haven', 'west-haven', 'milford', 'wallingford', 'hartford'];
+const footerAreas = FOOTER_AREA_SLUGS.flatMap((slug) => cities.find((city) => city.slug === slug) ?? []);
 
 const serviceLinks = [
   { label: 'Refrigerator Repair', href: '/services/refrigerator-repair' },
@@ -206,25 +210,17 @@ export default function Footer() {
             <h3 className="text-white font-bold text-base mb-5 font-[family-name:var(--font-lexend)]">
               Service Areas
             </h3>
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
-              {SERVICE_AREAS.map((name) => {
-                const city = cities.find((entry) => entry.name === name);
-
-                return (
-                  <li key={name}>
-                    {city ? (
-                      <Link
-                        href={`/${city.slug}`}
-                        className="text-xs text-blue-200/70 hover:text-white transition-colors duration-200"
-                      >
-                        {name}
-                      </Link>
-                    ) : (
-                      <span className="text-xs text-blue-200/70">{name}</span>
-                    )}
-                  </li>
-                );
-              })}
+            {/* A short list, not all of them: the header menu and the coverage map already
+                carry every town, and a block of town names on every page reads as stuffing. */}
+            <ul className="space-y-3">
+              {footerAreas.map((city) => (
+                <li key={city.slug}>
+                  <ArrowLink href={`/${city.slug}`} label={city.name} />
+                </li>
+              ))}
+              <li>
+                <ArrowLink href="/#coverage" label={`All ${SERVICE_AREA_COUNT} towns`} />
+              </li>
             </ul>
           </div>
 
@@ -341,7 +337,8 @@ export default function Footer() {
             <a
               href="https://meridianwebsystems.com"
               target="_blank"
-              rel="noopener noreferrer"
+              // A site-wide credit link must not pass ranking credit (Google link spam policy).
+              rel="nofollow noopener noreferrer"
               className="hover:text-white transition-colors duration-200"
             >
               Meridian Web Systems
