@@ -5,7 +5,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/LazyBookingModal';
 import BookingButton from '@/components/BookingButton';
-import { cities, getCityBySlug, getCitiesByRegion } from '@/lib/cities';
+import { cities, getCityBySlug, getNearestCities } from '@/lib/cities';
+import { getRepairsForCity } from '@/lib/repairs';
 import { getPostsForCity } from '@/lib/posts';
 import { BUSINESS, REVIEW_RATINGS, SERVICE_CALL_FEE } from '@/lib/business';
 import { BUSINESS_ID, businessRef, jsonLd } from '@/components/StructuredData';
@@ -155,7 +156,10 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const city = getCityBySlug(slug);
   if (!city) notFound();
 
-  const nearbyCities = getCitiesByRegion(city.region).filter((c) => c.slug !== city.slug);
+  // Six closest towns, not the whole region: a list a resident can use, not a block of names.
+  const nearbyCities = getNearestCities(city, 6);
+  // Only jobs actually done in this town. Towns with none simply have no section.
+  const localRepairs = getRepairsForCity(city.name);
   const guides = getPostsForCity(city.name, 2);
 
   // The business node itself comes from the footer's StructuredData. This page adds
@@ -378,6 +382,50 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         </div>
       </section>
 
+      {/* Jobs done in this town, from the same records the homepage shows. */}
+      {localRepairs.length > 0 && (
+        <section className="py-16 bg-blue-50 border-t border-blue-100">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-bold text-blue-950 mb-3 text-center">
+              Recent Repairs in {city.name}
+            </h2>
+            <p className="text-slate-500 text-center mb-8 max-w-2xl mx-auto">
+              From our service records: the appliance, what the customer reported, and what fixed
+              it.
+            </p>
+            <ul className="grid sm:grid-cols-2 gap-5">
+              {localRepairs.map((repair) => (
+                <li
+                  key={`${repair.brand}-${repair.model}-${repair.date}`}
+                  className="bg-white p-6 border border-blue-100 shadow-sm"
+                >
+                  <p className="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-2">
+                    {repair.category} · {repair.date}
+                  </p>
+                  <h3 className="font-bold text-blue-950 mb-2">
+                    {repair.brand} {repair.model}
+                  </h3>
+                  <dl className="space-y-2 text-sm leading-relaxed">
+                    <div>
+                      <dt className="font-semibold text-slate-700">Problem reported</dt>
+                      <dd className="text-slate-500">{repair.issue}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-semibold text-slate-700">Parts replaced</dt>
+                      <dd className="text-slate-500">{repair.parts.join(', ')}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-semibold text-slate-700">Result</dt>
+                      <dd className="text-slate-500">{repair.outcome}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* Neighborhoods */}
       <section className="py-16 bg-white border-t border-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -385,8 +433,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             Neighborhoods We Serve in {city.name}
           </h2>
           <p className="text-slate-500 text-center mb-8 max-w-2xl mx-auto">
-            From {city.neighborhoods[0]} to {city.neighborhoods[city.neighborhoods.length - 1]}, our
-            techs know {city.name} block by block.
+            We take repair calls across {city.name}, including the areas below. Not sure your
+            street is covered? Call and we&apos;ll confirm before you book.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {city.neighborhoods.map((n) => (
@@ -406,11 +454,14 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         <section className="py-16 bg-blue-50">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-blue-950 mb-3 text-center">
-              Areas Near {city.name} We Also Serve
+              Towns Closest to {city.name}
             </h2>
             <p className="text-slate-500 text-center mb-8">
-              We also serve the communities below. Contact us to confirm coverage and appointment
-              availability for your address.
+              The nearest towns we also cover. The{' '}
+              <Link href="/#coverage" className="font-semibold text-blue-700 underline">
+                service area map
+              </Link>{' '}
+              shows every town.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               {nearbyCities.map((c) => (

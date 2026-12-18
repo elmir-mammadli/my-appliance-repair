@@ -1,4 +1,5 @@
 import { APPLIANCE_REPAIR_COST_ANSWER } from '@/lib/business';
+import { MUNICIPALITY_COORDINATES } from '@/lib/town-coordinates';
 
 export interface CityFaq {
   q: string;
@@ -979,4 +980,27 @@ export function getCitiesByRegion(region: string): City[] {
 
 export function getAllCitySlugs(): string[] {
   return cities.map((c) => c.slug);
+}
+
+/**
+ * The closest towns that have their own page, nearest first. A town page links to these
+ * instead of to every page in its region, so the list is useful to someone who lives there.
+ */
+export function getNearestCities(city: City, limit = 6): City[] {
+  const origin = MUNICIPALITY_COORDINATES[city.name as keyof typeof MUNICIPALITY_COORDINATES];
+  if (!origin) return getCitiesByRegion(city.region).filter((c) => c.slug !== city.slug).slice(0, limit);
+
+  const distance = (other: City) => {
+    const point = MUNICIPALITY_COORDINATES[other.name as keyof typeof MUNICIPALITY_COORDINATES];
+    if (!point) return Number.POSITIVE_INFINITY;
+    // Equirectangular approximation: accurate enough to rank towns a few miles apart.
+    const dLat = point[0] - origin[0];
+    const dLng = (point[1] - origin[1]) * Math.cos((origin[0] * Math.PI) / 180);
+    return dLat * dLat + dLng * dLng;
+  };
+
+  return cities
+    .filter((c) => c.slug !== city.slug)
+    .sort((a, b) => distance(a) - distance(b))
+    .slice(0, limit);
 }
