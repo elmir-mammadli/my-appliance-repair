@@ -37,7 +37,7 @@ export default function TermsPage() {
           <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-4">
             Terms of Service
           </h1>
-          <p className="text-blue-300 text-sm">Last updated: March 2026</p>
+          <p className="text-blue-300 text-sm">Last updated: December 2026</p>
         </div>
       </section>
 
@@ -121,6 +121,23 @@ export default function TermsPage() {
               delays.
             </li>
           </ul>
+
+          <h3 id="text-updates" className="text-lg font-semibold text-blue-800 mb-2">
+            My Appliance Repair Text Updates
+          </h3>
+          <p className="text-slate-600 leading-relaxed mb-6">
+            If you opt in, we send texts about your appointments, technician arrival, estimates,
+            invoices and service questions. Message frequency varies. Message and data rates may
+            apply. Reply STOP to opt out. Reply HELP for help, or email{' '}
+            <a href={`mailto:${BUSINESS.email}`} className="text-blue-700 hover:underline">
+              {BUSINESS.email}
+            </a>
+            . Mobile carriers are not liable for delayed or undelivered messages. See our{' '}
+            <Link href="/privacy#text-messages" className="text-blue-700 hover:underline">
+              Privacy Policy
+            </Link>{' '}
+            at {BUSINESS.url}/privacy.
+          </p>
 
           {/* Section 4 */}
           <h2 className="text-2xl font-bold text-blue-900 mb-4 mt-10">4. Payment Terms</h2>

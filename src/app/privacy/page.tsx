@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-4">
             Privacy Policy
           </h1>
-          <p className="text-blue-300 text-sm">Last updated: March 2026</p>
+          <p className="text-blue-300 text-sm">Last updated: December 2026</p>
         </div>
       </section>
 
@@ -120,6 +120,17 @@ export default function PrivacyPage() {
           <p className="text-slate-600 leading-relaxed mb-6">
             We do not sell your personal information to third parties for their own marketing
             purposes.
+          </p>
+
+          <h3 id="text-messages" className="text-lg font-semibold text-blue-800 mb-2">
+            Text Messages
+          </h3>
+          <p className="text-slate-600 leading-relaxed mb-6">
+            If you agree to receive texts, {BUSINESS.name} uses your mobile number to text you about
+            your appointments, estimates and invoices. We do not sell or share your mobile number or
+            text message consent with third parties or affiliates for marketing or promotional
+            purposes. Message frequency varies. Message and data rates may apply. Reply STOP to opt
+            out or HELP for help.
           </p>
 
           {/* Section 3 */}
