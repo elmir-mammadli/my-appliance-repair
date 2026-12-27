@@ -128,7 +128,7 @@ export default function TermsPage() {
           <p className="text-slate-600 leading-relaxed mb-6">
             If you opt in, we send texts about your appointments, technician arrival, estimates,
             invoices and service questions. Message frequency varies. Message and data rates may
-            apply. Reply STOP to opt out. Reply HELP for help, or email{' '}
+            apply. <strong>Reply STOP to opt out. Reply HELP for help</strong>, or email{' '}
             <a href={`mailto:${BUSINESS.email}`} className="text-blue-700 hover:underline">
               {BUSINESS.email}
             </a>
